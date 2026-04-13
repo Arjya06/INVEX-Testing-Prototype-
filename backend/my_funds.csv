@@ -1,0 +1,62 @@
+name,amc,category,return_3y,expense_ratio,score,risk_level,profile
+Aditya Birla Sun Life Liquid Fund,Aditya Birla Sun Life AMC,Liquid Fund,7.13%,0.21%,62,Low to Moderate,Conservative
+HDFC Liquid Fund,HDFC AMC,Liquid Fund,7.04%,0.20%,56,Low to Moderate,Conservative
+SBI Liquid Fund,SBI Funds Management,Liquid Fund,7.03%,0.21%,56,Low to Moderate,Conservative
+ICICI Prudential Liquid Fund,ICICI Prudential AMC,Liquid Fund,7.06%,0.20%,56,Low to Moderate,Conservative
+Axis Liquid Fund,Axis Mutual Fund,Liquid Fund,7.11%,0.17%,61,Low to Moderate,Conservative
+HDFC Corporate Bond Fund,HDFC AMC,Corporate Bond,6.84%,0.36%,15,Low to Moderate,Conservative
+ICICI Prudential Corporate Bond Fund,ICICI Prudential AMC,Corporate Bond,7.21%,0.35%,15,Low to Moderate,Conservative
+Aditya Birla Sun Life Corporate Bond Fund,Aditya Birla Sun Life AMC,Corporate Bond,7.01%,0.33%,16,Low to Moderate,Conservative
+SBI Corporate Bond Fund,SBI Funds Management,Corporate Bond,6.54%,0.34%,15,Low to Moderate,Conservative
+Kotak Corporate Bond Fund,Kotak Mahindra AMC,Corporate Bond,6.76%,0.34%,15,Low to Moderate,Conservative
+Kotak Bond Short Term Fund,Kotak Mahindra AMC,Short Duration,7.88%,0.32%,16,Low to Moderate,Conservative
+SBI Short Term Debt Fund,SBI Funds Management,Short Duration,7.85%,0.35%,15,Low to Moderate,Conservative
+Bandhan Bond Fund - Short Term,Bandhan AMC,Short Duration,7.75%,0.33%,16,Low to Moderate,Conservative
+ICICI Prudential Short Term Fund,ICICI Prudential AMC,Short Duration,8.30%,0.45%,14,Low to Moderate,Conservative
+UTI Conservative Hybrid Fund,UTI AMC,Conservative Hybrid,9.34%,1.18%,33,Moderate,Conservative
+SBI Conservative Hybrid Fund,SBI Funds Management,Conservative Hybrid,9.70%,1.05%,28,Moderate,Conservative
+Kotak Debt Hybrid Fund,Kotak Mahindra AMC,Conservative Hybrid,10.95%,0.45%,34,Moderate,Conservative
+ICICI Prudential Regular Savings Fund,ICICI Prudential AMC,Conservative Hybrid,8.5%,0.68%,30,Moderate,Conservative
+Union Liquid Fund,Union AMC,Liquid Fund,7.10%,0.07%,19,Low to Moderate,Conservative
+Edelweiss Liquid Fund,Edelweiss AMC,Liquid Fund,7.12%,0.08%,19,Low to Moderate,Conservative
+ICICI Prudential Equity & Debt Fund,ICICI Prudential AMC,Aggressive Hybrid,23.00%,0.67%,56,Very High,Moderate
+Nippon India Large Cap Fund,Nippon India AMC,Large Cap,18.00%,0.86%,47,Very High,Moderate
+ICICI Prudential Large Cap Fund,ICICI Prudential AMC,Large Cap,16.50%,0.76%,42,Very High,Moderate
+DSP Large Cap Fund,DSP AMC,Large Cap,15.20%,0.77%,43,Very High,Moderate
+HDFC Large Cap Fund,HDFC AMC,Large Cap,16.15%,0.92%,38,Very High,Moderate
+UTI Aggressive Hybrid Fund,UTI AMC,Aggressive Hybrid,15.32%,0.52%,37,Very High,Moderate
+SBI Equity Hybrid Fund,SBI Funds Management,Aggressive Hybrid,13.73%,0.52%,35,Very High,Moderate
+Baroda BNP Paribas Aggressive Hybrid Fund,Baroda BNP Paribas AMC,Aggressive Hybrid,13.52%,0.34%,37,Very High,Moderate
+HDFC Hybrid Equity Fund,HDFC AMC,Aggressive Hybrid,12.60%,0.28%,51,Very High,Moderate
+Invesco India Aggressive Hybrid Fund,Invesco AMC,Aggressive Hybrid,15.56%,0.32%,54,Very High,Moderate
+HDFC Flexi Cap Fund,HDFC AMC,Flexi Cap,22.8%,0.81%,34,Very High,Moderate
+Parag Parikh Flexi Cap Fund,Parag Parikh AMC,Flexi Cap,21.7%,0.63%,62,Very High,Moderate
+JM Flexicap Fund,JM Financial AMC,Flexi Cap,23.1%,0.57%,67,Very High,Moderate
+Bank of India Flexi Cap Fund,Bank of India AMC,Flexi Cap,22.0%,0.51%,37,Very High,Moderate
+Franklin India Flexi Cap Fund,Franklin Templeton AMC,Flexi Cap,18.8%,0.94%,26,Very High,Moderate
+Motilal Oswal Large Cap Fund,Motilal Oswal AMC,Large Cap,16.8%,0.95%,25,Very High,Moderate
+Invesco India Large Cap Fund,Invesco AMC,Large Cap,17.59%,0.88%,28,Very High,Moderate
+Axis Large Cap Fund,Axis Mutual Fund,Large Cap,15.8%,0.85%,23,Very High,Moderate
+Kotak Flexi Cap Fund,Kotak Mahindra AMC,Flexi Cap,16.32%,0.64%,29,Very High,Moderate
+PGIM India Flexi Cap Fund,PGIM India AMC,Flexi Cap,20.5%,0.72%,58,Very High,Moderate
+Quant Small Cap Fund,Quant Mutual Fund,Small Cap,23.70%,0.65%,15,Very High,Aggressive
+Nippon India Small Cap Fund,Nippon India AMC,Small Cap,24.38%,0.68%,28,Very High,Aggressive
+Bank of India Small Cap Fund,Bank of India AMC,Small Cap,20.14%,0.45%,33,Very High,Aggressive
+Canara Robeco Small Cap Fund,Canara Robeco AMC,Small Cap,18.32%,0.47%,26,Very High,Aggressive
+Edelweiss Small Cap Fund,Edelweiss AMC,Small Cap,21.85%,0.38%,37,Very High,Aggressive
+Motilal Oswal Midcap Fund,Motilal Oswal AMC,Mid Cap,23.7%,0.69%,43,Very High,Aggressive
+Invesco India Mid Cap Fund,Invesco AMC,Mid Cap,19.7%,0.70%,40,Very High,Aggressive
+Edelweiss Mid Cap Fund,Edelweiss AMC,Mid Cap,23.07%,0.40%,49,Very High,Aggressive
+SBI Magnum Midcap Fund,SBI Funds Management,Mid Cap,15.6%,0.90%,33,Very High,Aggressive
+HSBC Mid Cap Fund,HSBC AMC,Mid Cap,16.5%,0.70%,34,Very High,Aggressive
+ICICI Prudential Technology Fund,ICICI Prudential AMC,Sectoral - Technology,11.38%,0.98%,28,Very High,Aggressive
+Quant Infrastructure Fund,Quant Mutual Fund,Sectoral - Infrastructure,20.92%,0.68%,21,Very High,Aggressive
+DSP Healthcare Fund,DSP AMC,Sectoral - Healthcare,23.62%,0.57%,56,Very High,Aggressive
+SBI Healthcare Opportunities Fund,SBI Funds Management,Sectoral - Healthcare,24.98%,0.89%,48,Very High,Aggressive
+ICICI Prudential Commodities Fund,ICICI Prudential AMC,Sectoral - Commodities,16.89%,0.95%,20,Very High,Aggressive
+TATA Digital India Fund,Tata AMC,Sectoral - Technology,26.56%,0.85%,18,Very High,Aggressive
+ICICI Prudential Infrastructure Fund,ICICI Prudential AMC,Sectoral - Infrastructure,23.21%,0.82%,35,Very High,Aggressive
+Nippon India Pharma Fund,Nippon India AMC,Sectoral - Pharmaceuticals,21.50%,0.95%,26,Very High,Aggressive
+Quant Multi Asset Fund,Quant Mutual Fund,Multi-Asset Allocation,23%,0.58%,41,High,Aggressive
+HDFC Small Cap Fund,HDFC AMC,Small Cap,24%,0.92%,24,Very High,Aggressive
+Franklin India Small Cap Fund,Franklin Templeton AMC,Small Cap,23.06%,0.88%,24,Very High,Aggressive

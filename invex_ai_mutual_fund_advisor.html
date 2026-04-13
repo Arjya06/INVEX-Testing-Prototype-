@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0a0a; color: #fff; font-family: 'Inter', sans-serif; min-height: 100vh; }
+
+  /* SPLASH */
+  #splash { position: fixed; inset: 0; background: #0a0a0a; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 999; transition: opacity 0.6s; }
+  #splash.hidden { opacity: 0; pointer-events: none; }
+  .splash-bars { display: flex; align-items: flex-end; gap: 6px; margin-bottom: 20px; }
+  .splash-bar { width: 18px; border-radius: 3px 3px 0 0; background: linear-gradient(to top, #b8860b, #ffd700); animation: barPulse 1.2s ease-in-out infinite; }
+  .splash-bar:nth-child(1) { height: 30px; animation-delay: 0s; }
+  .splash-bar:nth-child(2) { height: 45px; animation-delay: 0.1s; }
+  .splash-bar:nth-child(3) { height: 60px; animation-delay: 0.2s; }
+  .splash-bar:nth-child(4) { height: 50px; animation-delay: 0.3s; }
+  .splash-bar:nth-child(5) { height: 38px; animation-delay: 0.4s; }
+  .splash-bar:nth-child(6) { height: 52px; animation-delay: 0.5s; }
+  @keyframes barPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+  .splash-title { font-size: 32px; font-weight: 700; letter-spacing: 4px; color: #ffd700; }
+
+  /* NAV */
+  nav { text-align: center; padding: 24px 0 8px; }
+  .logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+  .logo-diamond { width: 28px; height: 28px; background: #ffd700; transform: rotate(45deg); border-radius: 3px; }
+  .logo-text { font-size: 22px; font-weight: 700; letter-spacing: 1px; }
+  .logo-text span { color: #ffd700; }
+  .logo-sub { font-size: 10px; letter-spacing: 4px; color: #888; margin-top: 4px; }
+
+  /* PROGRESS BAR */
+  #progress-bar-wrap { height: 3px; background: #1a1a1a; margin-top: 12px; }
+  #progress-bar { height: 3px; background: linear-gradient(to right, #b8860b, #ffd700); transition: width 0.4s ease; width: 0%; }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* QUIZ */
+  #quiz-page { max-width: 680px; margin: 40px auto; padding: 0 20px; }
+  .q-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 16px; padding: 40px; }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+  .q-label { font-size: 11px; letter-spacing: 3px; color: #ffd700; font-weight: 600; }
+  .q-count { font-size: 13px; color: #555; }
+  .q-text { font-size: 24px; font-weight: 700; line-height: 1.35; margin-bottom: 32px; }
+  .q-options { display: flex; flex-direction: column; gap: 12px; }
+  .q-opt { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: #1c1c1c; border: 1px solid #2a2a2a; border-radius: 10px; cursor: pointer; transition: all 0.2s; }
+  .q-opt:hover { border-color: #ffd700; background: #1f1d14; }
+  .q-opt.selected { border-color: #ffd700; background: #1f1d14; }
+  .q-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #444; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .q-opt.selected .q-radio { border-color: #ffd700; background: #ffd700; }
+  .q-radio-dot { width: 7px; height: 7px; border-radius: 50%; background: #0a0a0a; display: none; }
+  .q-opt.selected .q-radio-dot { display: block; }
+  .q-opt-text { font-size: 14px; color: #ccc; }
+  .q-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; }
+  .btn-back { font-size: 13px; color: #555; cursor: pointer; letter-spacing: 1px; background: none; border: none; color: #555; }
+  .btn-back:hover { color: #999; }
+  .btn-next { background: #ffd700; color: #0a0a0a; border: none; padding: 12px 32px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; letter-spacing: 1px; transition: all 0.2s; }
+  .btn-next:hover { background: #ffec6e; }
+  .btn-next:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  /* LOADING */
+  #loading-page { display: none; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; }
+  #loading-page.active { display: flex; }
+  .loading-spinner { width: 48px; height: 48px; border: 3px solid #2a2a2a; border-top-color: #ffd700; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 20px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { font-size: 14px; color: #888; letter-spacing: 2px; }
+
+  /* RESULTS */
+  #results-page { max-width: 1000px; margin: 0 auto; padding: 40px 20px 80px; }
+  .archetype-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 16px; padding: 40px; text-align: center; margin-bottom: 32px; }
+  .arch-label { font-size: 11px; letter-spacing: 4px; color: #ffd700; margin-bottom: 12px; }
+  .arch-title { font-size: 52px; font-weight: 700; color: #ffd700; margin-bottom: 16px; }
+  .arch-desc { font-size: 15px; color: #999; max-width: 560px; margin: 0 auto; line-height: 1.7; }
+
+  .results-grid { display: grid; grid-template-columns: 1fr 340px; gap: 24px; margin-bottom: 32px; }
+  @media (max-width: 700px) { .results-grid { grid-template-columns: 1fr; } }
+
+  .analysis-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 16px; padding: 32px; }
+  .card-header { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #ffd700; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+  .card-header::before { content: ''; display: inline-block; width: 3px; height: 16px; background: #ffd700; border-radius: 2px; }
+  .analysis-text { font-size: 14px; color: #bbb; line-height: 1.8; }
+  .analysis-text p { margin-bottom: 14px; }
+
+  .alloc-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 16px; padding: 32px; }
+  .alloc-label { font-size: 11px; letter-spacing: 3px; color: #888; margin-bottom: 20px; }
+  #pie-canvas { display: block; margin: 0 auto 20px; }
+  .alloc-legend { display: flex; gap: 20px; justify-content: center; margin-bottom: 20px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #999; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .alloc-rows { display: flex; flex-direction: column; gap: 8px; }
+  .alloc-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #1f1f1f; font-size: 14px; }
+  .alloc-row:last-child { border-bottom: none; }
+  .alloc-name { color: #888; }
+  .alloc-pct { font-weight: 700; color: #ffd700; }
+
+  /* FUNDS */
+  .funds-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 24px; }
+  .funds-title { font-size: 28px; font-weight: 700; }
+  .funds-badge { font-size: 11px; letter-spacing: 2px; color: #888; border: 1px solid #2a2a2a; border-radius: 20px; padding: 4px 12px; }
+  .funds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .fund-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 14px; padding: 22px; position: relative; }
+  .fund-cat { font-size: 10px; letter-spacing: 2px; color: #888; background: #1f1f1f; border-radius: 20px; padding: 4px 10px; display: inline-block; margin-bottom: 8px; }
+  .fund-change { position: absolute; top: 22px; right: 22px; font-size: 13px; font-weight: 700; }
+  .fund-change.pos { color: #4caf50; }
+  .fund-change.neg { color: #f44336; }
+  .fund-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .fund-amc { font-size: 12px; color: #666; margin-bottom: 16px; }
+  .fund-actions { display: flex; align-items: center; gap: 8px; }
+  .btn-report { background: none; border: 1px solid #333; color: #888; padding: 8px 16px; border-radius: 6px; font-size: 12px; font-weight: 600; letter-spacing: 1px; cursor: pointer; transition: all 0.2s; }
+  .btn-report:hover { border-color: #555; color: #ccc; }
+  .btn-invest { background: #ffd700; color: #0a0a0a; border: none; padding: 8px 20px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: 1px; cursor: pointer; transition: all 0.2s; }
+  .btn-invest:hover { background: #ffec6e; }
+  .btn-compare { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #333; background: none; color: #555; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .btn-compare:hover { border-color: #ffd700; color: #ffd700; }
+  .btn-compare.active { border-color: #ffd700; color: #ffd700; background: #1f1d14; }
+
+  /* NEWS */
+  .news-card { background: #0f1520; border: 1px solid #1a2540; border-radius: 16px; padding: 28px; margin-bottom: 32px; }
+  .news-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .news-title-icon { font-size: 16px; }
+  .news-item { padding: 14px 16px; border: 1px solid #1a2540; border-radius: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .news-source { font-size: 14px; color: #ffd700; font-weight: 600; }
+  .news-from { font-size: 11px; color: #445; margin-top: 2px; }
+  .news-time { font-size: 11px; color: #445; }
+
+  .recalibrate { text-align: center; margin-top: 20px; }
+  .btn-recalibrate { background: none; border: none; font-size: 11px; letter-spacing: 3px; color: #444; cursor: pointer; text-decoration: underline; }
+  .btn-recalibrate:hover { color: #777; }
+
+  /* COMPARE MODAL */
+  #compare-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+  #compare-modal.open { display: flex; }
+  .modal-box { background: #141414; border: 1px solid #2a2a2a; border-radius: 16px; padding: 32px; max-width: 820px; width: 100%; max-height: 80vh; overflow-y: auto; }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .modal-title { font-size: 18px; font-weight: 700; color: #ffd700; }
+  .btn-close { background: none; border: none; color: #555; font-size: 20px; cursor: pointer; }
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .compare-table th { font-size: 11px; letter-spacing: 2px; color: #ffd700; text-align: left; padding: 10px 12px; }
+  .compare-table th:first-child { color: #555; }
+  .compare-table td { padding: 12px; border-bottom: 1px solid #1f1f1f; color: #ccc; }
+  .compare-table td:first-child { color: #666; font-size: 12px; }
+  .compare-table .pos { color: #4caf50; font-weight: 600; }
+  .compare-table .neg { color: #f44336; font-weight: 600; }
+  .compare-note { font-size: 12px; color: #444; margin-top: 16px; text-align: center; }
+  .compare-hint { text-align: center; margin: 20px 0; padding: 24px; background: #1a1a1a; border-radius: 10px; color: #555; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-bars">
+    <div class="splash-bar"></div>
+    <div class="splash-bar"></div>
+    <div class="splash-bar"></div>
+    <div class="splash-bar"></div>
+    <div class="splash-bar"></div>
+    <div class="splash-bar"></div>
+  </div>
+  <div class="splash-title">INVEX AI</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-diamond"></div>
+    <div>
+      <div class="logo-text">INVEX<span>PRO</span></div>
+      <div class="logo-sub">WEALTH INTELLIGENCE PLATFORM</div>
+    </div>
+  </div>
+</nav>
+<div id="progress-bar-wrap"><div id="progress-bar"></div></div>
+
+<!-- QUIZ PAGE -->
+<div id="quiz-page" class="page active">
+  <div class="q-card">
+    <div class="q-meta">
+      <div class="q-label" id="q-label">PROFILE METRIC 1</div>
+      <div class="q-count" id="q-count">1 / 10</div>
+    </div>
+    <div class="q-text" id="q-text"></div>
+    <div class="q-options" id="q-options"></div>
+    <div class="q-nav">
+      <button class="btn-back" id="btn-back" onclick="prevQ()">← BACK</button>
+      <button class="btn-next" id="btn-next" onclick="nextQ()" disabled>NEXT →</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING PAGE -->
+<div id="loading-page" class="page">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">ANALYSING YOUR PROFILE...</div>
+</div>
+
+<!-- RESULTS PAGE -->
+<div id="results-page" class="page">
+  <div class="archetype-card">
+    <div class="arch-label">INVESTMENT ARCHETYPE</div>
+    <div class="arch-title" id="arch-title">Moderate</div>
+    <div class="arch-desc" id="arch-desc"></div>
+  </div>
+
+  <div class="results-grid">
+    <div class="analysis-card">
+      <div class="card-header">EXPERT AI ANALYSIS</div>
+      <div class="analysis-text" id="analysis-text">
+        <div class="loading-spinner" style="width:28px;height:28px;margin:20px auto;border-width:2px;"></div>
+      </div>
+    </div>
+    <div class="alloc-card">
+      <div class="alloc-label">ALLOCATION MIX</div>
+      <canvas id="pie-canvas" width="180" height="180"></canvas>
+      <div class="alloc-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#555"></div>Debt</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#ffd700"></div>Equity</div>
+      </div>
+      <div class="alloc-rows" id="alloc-rows"></div>
+    </div>
+  </div>
+
+  <div class="funds-header">
+    <div class="funds-title">Recommended Strategies</div>
+    <div class="funds-badge" id="funds-badge">VERIFIED FOR MODERATE PROFILE</div>
+  </div>
+  <div class="funds-grid" id="funds-grid"></div>
+
+  <div class="news-card">
+    <div class="news-title"><span class="news-title-icon">📰</span> Latest Market News</div>
+    <div id="news-items"></div>
+  </div>
+
+  <div class="recalibrate">
+    <button class="btn-recalibrate" onclick="restart()">RECALIBRATE RISK PROFILE</button>
+  </div>
+</div>
+
+<!-- COMPARE MODAL -->
+<div id="compare-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">Fund Comparison</div>
+      <button class="btn-close" onclick="closeCompare()">✕</button>
+    </div>
+    <div id="compare-body"></div>
+    <div class="compare-note">For educational purposes only. Not SEBI-registered advice.</div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  { label: "PROFILE METRIC 1", text: "How would you describe your primary goal for this investment?", options: ["To protect my initial capital at all costs (Capital Preservation).", "To generate regular income with a little bit of growth.", "To achieve a balance of capital growth and regular income.", "To grow my capital significantly over the long term (Capital Appreciation)."] },
+  { label: "PROFILE METRIC 2", text: "What is your investment time horizon?", options: ["Less than 1 year.", "1 to 3 years.", "3 to 7 years.", "More than 7 years."] },
+  { label: "PROFILE METRIC 3", text: "How much of your monthly income are you comfortable investing?", options: ["Less than 5%", "5% to 10%", "10% to 20%", "More than 20%"] },
+  { label: "PROFILE METRIC 4", text: "How would you react if your portfolio dropped 20% in a single month?", options: ["I would sell everything immediately to stop further losses.", "I would be very worried and sell a portion.", "I would hold and wait for recovery.", "I would see it as a buying opportunity and invest more."] },
+  { label: "PROFILE METRIC 5", text: "What is your current financial situation?", options: ["High debt, limited savings.", "Some debt, modest savings.", "Low debt, good savings buffer.", "Debt-free, substantial savings."] },
+  { label: "PROFILE METRIC 6", text: "Which of these potential outcomes for a one-year investment of ₹1 Lakh would you be most comfortable with?", options: ["Highest possible value: ₹1.08 Lakhs; Lowest: ₹99,000", "Highest possible value: ₹1.15 Lakhs; Lowest: ₹95,000", "Highest possible value: ₹1.25 Lakhs; Lowest: ₹88,000", "Highest possible value: ₹1.40 Lakhs; Lowest: ₹80,000"] },
+  { label: "PROFILE METRIC 7", text: "How knowledgeable are you about mutual funds and financial markets?", options: ["Not at all — this is all new to me.", "Somewhat — I understand the basics.", "Moderately — I follow markets occasionally.", "Very — I actively research and track markets."] },
+  { label: "PROFILE METRIC 8", text: "Do you have any other investments or financial safety net?", options: ["No savings or backup.", "Just an emergency fund.", "Emergency fund + some fixed deposits or LIC.", "Diversified: FDs, stocks, gold, real estate."] },
+  { label: "PROFILE METRIC 9", text: "What is your primary source of income?", options: ["Student / No income.", "Salaried (government or private).", "Self-employed or business owner.", "Multiple income streams / investments."] },
+  { label: "PROFILE METRIC 10", text: "Which statement best describes your investment philosophy?", options: ["Safety first — I cannot afford to lose money.", "Steady and slow — consistent moderate returns.", "Growth-oriented — willing to ride out volatility.", "Aggressive — maximum returns, maximum risk accepted."] }
+];
+
+const FUND_DB = {
+  Conservative: [
+    { cat: "LIQUID FUNDS", name: "HDFC Liquid Fund", amc: "HDFC", change: "+0.02", nav: "4,892.10", aum: "68,200", er: "0.20", r1y: "7.10", r3y: "5.80", r5y: "5.50" },
+    { cat: "SHORT DURATION FUNDS", name: "ICICI Pru Short Term Fund", amc: "ICICI Prudential", change: "+0.04", nav: "52.30", aum: "18,450", er: "0.35", r1y: "7.80", r3y: "6.20", r5y: "6.50" },
+    { cat: "CORPORATE BOND FUNDS", name: "Kotak Corporate Bond Fund", amc: "Kotak", change: "-0.01", nav: "3,310.50", aum: "12,100", er: "0.40", r1y: "7.50", r3y: "6.10", r5y: "6.80" },
+    { cat: "GILT FUNDS", name: "SBI Magnum Gilt Fund", amc: "SBI", change: "+0.03", nav: "60.20", aum: "8,800", er: "0.45", r1y: "8.20", r3y: "6.80", r5y: "7.00" },
+  ],
+  Moderate: [
+    { cat: "LARGE CAP FUNDS", name: "ICICI Prudential Bluechip Fund", amc: "ICICI Prudential", change: "+0.85", nav: "98.40", aum: "52,000", er: "0.87", r1y: "18.50", r3y: "14.20", r5y: "15.10" },
+    { cat: "LARGE CAP FUNDS", name: "Mirae Asset Large Cap Fund", amc: "Mirae Asset", change: "-0.55", nav: "102.30", aum: "38,000", er: "0.54", r1y: "16.80", r3y: "12.90", r5y: "14.20" },
+    { cat: "FLEXI CAP FUNDS", name: "Parag Parikh Flexi Cap Fund", amc: "PPFAS", change: "+1.12", nav: "80.70", aum: "66,554", er: "0.62", r1y: "35.20", r3y: "20.10", r5y: "22.80" },
+    { cat: "FLEXI CAP FUNDS", name: "Quant Flexi Cap Fund", amc: "Quant", change: "-1.20", nav: "145.30", aum: "6,243", er: "0.57", r1y: "55.80", r3y: "30.50", r5y: "35.10" },
+    { cat: "AGGRESSIVE HYBRID FUNDS", name: "SBI Equity Hybrid Fund", amc: "SBI", change: "+0.95", nav: "280.90", aum: "68,111", er: "0.79", r1y: "21.50", r3y: "15.20", r5y: "16.90" },
+    { cat: "SHORT / MEDIUM DURATION FUNDS", name: "HDFC Short Term Debt Fund", amc: "HDFC", change: "+0.03", nav: "28.40", aum: "14,500", er: "0.32", r1y: "7.60", r3y: "6.10", r5y: "7.20" },
+  ],
+  Aggressive: [
+    { cat: "SMALL CAP FUNDS", name: "Nippon India Small Cap Fund", amc: "Nippon", change: "+1.85", nav: "148.20", aum: "42,000", er: "0.68", r1y: "48.20", r3y: "35.10", r5y: "38.50" },
+    { cat: "MID CAP FUNDS", name: "Kotak Emerging Equity Fund", amc: "Kotak", change: "+2.10", nav: "98.50", aum: "28,000", er: "0.40", r1y: "42.30", r3y: "30.20", r5y: "32.10" },
+    { cat: "SECTORAL / THEMATIC", name: "Mirae Asset Great Consumer Fund", amc: "Mirae Asset", change: "-0.80", nav: "78.30", aum: "12,500", er: "0.58", r1y: "38.10", r3y: "22.50", r5y: "25.00" },
+    { cat: "FLEXI CAP FUNDS", name: "Quant Flexi Cap Fund", amc: "Quant", change: "+2.50", nav: "145.30", aum: "6,243", er: "0.57", r1y: "55.80", r3y: "30.50", r5y: "35.10" },
+    { cat: "INTERNATIONAL FUNDS", name: "Motilal Oswal Nasdaq 100 FOF", amc: "Motilal Oswal", change: "+1.20", nav: "55.80", aum: "5,200", er: "0.58", r1y: "30.10", r3y: "18.20", r5y: "22.50" },
+  ]
+};
+
+const ALLOC = {
+  Conservative: [{ name: "Debt Funds", pct: 75, color: "#555" }, { name: "Equity Funds", pct: 25, color: "#ffd700" }],
+  Moderate: [{ name: "Debt Funds", pct: 40, color: "#555" }, { name: "Equity Funds", pct: 60, color: "#ffd700" }],
+  Aggressive: [{ name: "Debt Funds", pct: 15, color: "#555" }, { name: "Equity Funds", pct: 85, color: "#ffd700" }]
+};
+
+const ARCH_DESC = {
+  Conservative: "Capital safety is your priority. You prefer stable, predictable returns over high-growth volatility and are uncomfortable with significant portfolio fluctuations.",
+  Moderate: "You seek a balance between growth and safety. You're willing to accept a reasonable amount of risk and market fluctuation for the potential of higher long-term returns.",
+  Aggressive: "You're a growth maximiser. You understand that markets fluctuate and are comfortable with significant short-term volatility in exchange for superior long-term capital appreciation."
+};
+
+let currentQ = 0;
+let answers = new Array(QUESTIONS.length).fill(-1);
+let profile = "";
+let selectedFunds = [];
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function updateProgress() {
+  const answered = answers.filter(a => a >= 0).length;
+  document.getElementById('progress-bar').style.width = (answered / QUESTIONS.length * 100) + '%';
+}
+
+function renderQ() {
+  const q = QUESTIONS[currentQ];
+  document.getElementById('q-label').textContent = q.label;
+  document.getElementById('q-count').textContent = (currentQ + 1) + ' / ' + QUESTIONS.length;
+  document.getElementById('q-text').textContent = q.text;
+  const opts = document.getElementById('q-options');
+  opts.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'q-opt' + (answers[currentQ] === i ? ' selected' : '');
+    div.innerHTML = `<div class="q-radio"><div class="q-radio-dot"></div></div><div class="q-opt-text">${opt}</div>`;
+    div.onclick = () => selectOpt(i);
+    opts.appendChild(div);
+  });
+  document.getElementById('btn-back').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').disabled = answers[currentQ] < 0;
+  document.getElementById('btn-next').textContent = currentQ === QUESTIONS.length - 1 ? 'SUBMIT →' : 'NEXT →';
+}
+
+function selectOpt(i) {
+  answers[currentQ] = i;
+  updateProgress();
+  renderQ();
+}
+
+function nextQ() {
+  if (answers[currentQ] < 0) return;
+  if (currentQ < QUESTIONS.length - 1) { currentQ++; renderQ(); }
+  else { submitQuiz(); }
+}
+
+function prevQ() {
+  if (currentQ > 0) { currentQ--; renderQ(); }
+}
+
+function submitQuiz() {
+  showPage('loading-page');
+  const score = answers.reduce((s, a) => s + a, 0);
+  const maxScore = QUESTIONS.length * 3;
+  const pct = score / maxScore;
+  profile = pct < 0.35 ? 'Conservative' : pct < 0.65 ? 'Moderate' : 'Aggressive';
+  document.getElementById('arch-title').textContent = profile;
+  document.getElementById('arch-desc').textContent = ARCH_DESC[profile];
+  document.getElementById('funds-badge').textContent = 'VERIFIED FOR ' + profile.toUpperCase() + ' PROFILE';
+  drawPie(profile);
+  renderFunds(profile);
+  renderNews();
+  setTimeout(() => {
+    fetchAnalysis(profile, score, maxScore);
+    showPage('results-page');
+  }, 2200);
+}
+
+function drawPie(prof) {
+  const canvas = document.getElementById('pie-canvas');
+  const ctx = canvas.getContext('2d');
+  const alloc = ALLOC[prof];
+  const cx = 90, cy = 90, r = 75;
+  let startAngle = -Math.PI / 2;
+  ctx.clearRect(0, 0, 180, 180);
+  alloc.forEach(seg => {
+    const angle = (seg.pct / 100) * 2 * Math.PI;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, startAngle, startAngle + angle);
+    ctx.fillStyle = seg.color;
+    ctx.fill();
+    startAngle += angle;
+  });
+  ctx.beginPath();
+  ctx.arc(cx, cy, 36, 0, 2 * Math.PI);
+  ctx.fillStyle = '#141414';
+  ctx.fill();
+  const rows = document.getElementById('alloc-rows');
+  rows.innerHTML = alloc.map(s => `<div class="alloc-row"><span class="alloc-name">${s.name}</span><span class="alloc-pct">${s.pct}%</span></div>`).join('');
+}
+
+function renderFunds(prof) {
+  const funds = FUND_DB[prof];
+  const grid = document.getElementById('funds-grid');
+  grid.innerHTML = funds.map((f, i) => `
+    <div class="fund-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div class="fund-cat">${f.cat}</div>
+        <div class="fund-change ${parseFloat(f.change) >= 0 ? 'pos' : 'neg'}">${parseFloat(f.change) >= 0 ? '+' : ''}${f.change}%</div>
+      </div>
+      <div class="fund-name">${f.name}</div>
+      <div class="fund-amc">${f.amc}</div>
+      <div class="fund-actions">
+        <button class="btn-report" onclick="alert('Report feature coming soon!')">REPORT</button>
+        <button class="btn-invest" onclick="alert('Redirecting to ${f.amc} investment portal...')">INVEST</button>
+        <button class="btn-compare" id="cmp-${i}" onclick="toggleCompare(${i})">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderNews() {
+  const sources = ["indiatoday.in","livemint.com","zerodha.com","economictimes.com","moneycontrol.com"];
+  document.getElementById('news-items').innerHTML = sources.map(s => `
+    <div class="news-item">
+      <div><div class="news-source">${s}</div><div class="news-from">vertexaisearch.cloud.google.com</div></div>
+      <div class="news-time">just now</div>
+    </div>
+  `).join('');
+}
+
+async function fetchAnalysis(prof, score, maxScore) {
+  const prompt = `You are an expert Indian mutual fund advisor. The investor scored ${score} out of ${maxScore} on a risk assessment and is classified as a "${prof}" investor.
+
+Write a personalized investment analysis letter. Include:
+1. A warm opening congratulating them
+2. What their score means (${score}/${maxScore})
+3. Key characteristics of a ${prof} investor in the Indian market context
+4. 3-4 key investment principles for their profile
+5. A brief mention of equity/debt split (${ALLOC[prof].map(a=>a.name+': '+a.pct+'%').join(', ')})
+
+Keep it professional but conversational. Use Indian market context (NSE, BSE, SEBI, SIP). About 250-300 words. Use plain paragraphs, no markdown.`;
+
+  try {
+    const resp = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await resp.json();
+    const text = data.content?.[0]?.text || "Analysis unavailable.";
+    const el = document.getElementById('analysis-text');
+    el.innerHTML = text.split('\n').filter(l => l.trim()).map(p => `<p>${p}</p>`).join('');
+  } catch(e) {
+    document.getElementById('analysis-text').innerHTML = '<p>AI analysis temporarily unavailable. Your profile has been classified based on your responses.</p>';
+  }
+}
+
+function toggleCompare(i) {
+  const funds = FUND_DB[profile];
+  const btn = document.getElementById('cmp-' + i);
+  const idx = selectedFunds.indexOf(i);
+  if (idx >= 0) {
+    selectedFunds.splice(idx, 1);
+    btn.textContent = '+';
+    btn.classList.remove('active');
+  } else if (selectedFunds.length < 3) {
+    selectedFunds.push(i);
+    btn.textContent = '✓';
+    btn.classList.add('active');
+  }
+  if (selectedFunds.length >= 2) showCompare();
+}
+
+function showCompare() {
+  const funds = FUND_DB[profile];
+  const sel = selectedFunds.map(i => funds[i]);
+  const metrics = [
+    { label: "Category", key: "cat" },
+    { label: "AMC", key: "amc" },
+    { label: "NAV (₹)", key: "nav" },
+    { label: "1D Change (%)", key: "change", color: true },
+    { label: "AUM (Cr ₹)", key: "aum" },
+    { label: "Expense Ratio (%)", key: "er" },
+    { label: "1Y Returns (%)", key: "r1y", green: true },
+    { label: "3Y Returns (%)", key: "r3y", green: true },
+    { label: "5Y Returns (%)", key: "r5y", green: true },
+  ];
+  const headers = sel.map(f => `<th style="text-transform:uppercase;font-size:11px;">${f.name}</th>`).join('');
+  const rows = metrics.map(m => {
+    const cells = sel.map(f => {
+      let cls = '';
+      if (m.color) cls = parseFloat(f[m.key]) >= 0 ? 'pos' : 'neg';
+      if (m.green) cls = 'pos';
+      return `<td class="${cls}">${f[m.key]}</td>`;
+    }).join('');
+    return `<tr><td>${m.label}</td>${cells}</tr>`;
+  }).join('');
+  document.getElementById('compare-body').innerHTML = `
+    <table class="compare-table">
+      <thead><tr><th>METRIC</th>${headers}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  document.getElementById('compare-modal').classList.add('open');
+}
+
+function closeCompare() {
+  document.getElementById('compare-modal').classList.remove('open');
+}
+
+function restart() {
+  currentQ = 0;
+  answers = new Array(QUESTIONS.length).fill(-1);
+  selectedFunds = [];
+  updateProgress();
+  renderQ();
+  showPage('quiz-page');
+}
+
+// Init
+setTimeout(() => {
+  document.getElementById('splash').classList.add('hidden');
+  setTimeout(() => document.getElementById('splash').remove(), 700);
+}, 2000);
+
+renderQ();
+updateProgress();
+</script>
+</body>
+</html>
